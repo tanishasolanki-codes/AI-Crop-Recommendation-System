@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}About &middot; AI Crop Recommendation System{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+
+      <h1 class="h3 fw-bold mb-3">About this project</h1>
+      <p>
+        The AI Crop Recommendation System suggests a suitable crop from seven
+        soil and weather parameters. It was built as an end-to-end machine-learning
+        project: data analysis and model training in <code>train_model.py</code>,
+        and a Flask web application in <code>app.py</code>.
+      </p>
+
+      <h2 class="h5 fw-bold mt-4">Machine-learning workflow</h2>
+      <ol>
+        <li>Exploratory data analysis on the Crop Recommendation dataset.</li>
+        <li>Preprocessing with a stratified train/test split (no data leakage).</li>
+        <li>Training and comparing a Decision Tree and a Random Forest.</li>
+        <li>Selecting the better model by weighted F1-score and saving it.</li>
+      </ol>
+
+      <!-- Model information: real evaluation metrics loaded from metadata -->
+      <h2 class="h5 fw-bold mt-4">Model information &amp; evaluation</h2>
+      {% if metadata %}
+        <p class="mb-2">
+          <strong>Best model:</strong> {{ metadata.best_model }} &nbsp;|&nbsp;
+          <strong>Crops:</strong> {{ metadata.n_classes }} &nbsp;|&nbsp;
+          <strong>Samples:</strong> {{ metadata.dataset_rows }} &nbsp;|&nbsp;
+          <strong>Test split:</strong> {{ (metadata.test_size * 100) | round(0, 'floor') | int }}%
+        </p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead class="table-success">
+              <tr>
+                <th>Model</th><th>Accuracy</th><th>Precision (weighted)</th>
+                <th>Recall (weighted)</th><th>F1 (weighted)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for name, m in metadata.metrics.items() %}
+              <tr class="{% if name == metadata.best_model %}table-success fw-semibold{% endif %}">
+                <td>{{ name }}{% if name == metadata.best_model %} ✅{% endif %}</td>
+                <td>{{ (m.accuracy * 100) | round(2) }}%</td>
+                <td>{{ (m.precision_weighted * 100) | round(2) }}%</td>
+                <td>{{ (m.recall_weighted * 100) | round(2) }}%</td>
+                <td>{{ (m.f1_weighted * 100) | round(2) }}%</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted small">
+          Metrics are computed on the held-out test set and read live from
+          <code>model/model_metadata.json</code> (generated {{ metadata.generated_at_utc }}).
+        </p>
+      {% else %}
+        <div class="alert alert-warning">
+          Model metadata is not available yet. Run <code>python train_model.py</code>
+          to generate it.
+        </div>
+      {% endif %}
+
+      <h2 class="h5 fw-bold mt-4">Technology stack</h2>
+      <ul>
+        <li><strong>Python 3.12</strong></li>
+        <li><strong>scikit-learn</strong> — Decision Tree &amp; Random Forest</li>
+        <li><strong>pandas / NumPy</strong> — data processing</li>
+        <li><strong>matplotlib / seaborn</strong> — EDA visualisation</li>
+        <li><strong>Flask</strong> — backend &amp; REST API</li>
+        <li><strong>Bootstrap 5</strong> — responsive frontend</li>
+        <li><strong>Joblib</strong> — model serialization</li>
+      </ul>
+
+      <h2 class="h5 fw-bold mt-4">Dataset</h2>
+      <p class="mb-0">
+        Crop Recommendation dataset — 2,200 samples, 22 crops, perfectly balanced
+        (100 samples each), with the features N, P, K, temperature, humidity, pH
+        and rainfall. See the project README for the source and attribution.
+      </p>
+
+      <h2 class="h5 fw-bold mt-4">Developer</h2>
+      <div class="card developer-card shadow-sm">
+        <div class="card-body d-flex align-items-center gap-3">
+          <div class="developer-avatar">TS</div>
+          <div>
+            <p class="mb-0 fw-semibold">Tanisha Solanki</p>
+            <p class="mb-0 text-muted small">
+              Developer — AI-Based Crop Recommendation System
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

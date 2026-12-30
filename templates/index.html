@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Home &middot; AI Crop Recommendation System{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<!-- Hero section -->
+<section class="hero text-white text-center">
+  <div class="container py-5">
+    <h1 class="display-4 fw-bold">AI Crop Recommendation System</h1>
+    <p class="lead mt-3 mx-auto" style="max-width: 720px;">
+      Enter your soil nutrient levels and local weather conditions, and a trained
+      machine-learning model will suggest the crop best matched to those values.
+    </p>
+    <a href="{{ url_for('predict') }}" class="btn btn-light btn-lg mt-3 fw-semibold">
+      🌾 Get Crop Recommendation
+    </a>
+    {% if not model_ready %}
+    <div class="alert alert-warning mt-4 mx-auto" style="max-width: 640px;">
+      The model has not been trained yet. Run <code>python train_model.py</code> first.
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Short description / how it works -->
+<section class="container py-5">
+  <div class="row text-center mb-4">
+    <div class="col">
+      <h2 class="fw-bold">How it works</h2>
+      <p class="text-muted">Three simple steps from soil data to a crop suggestion.</p>
+    </div>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 feature-card shadow-sm">
+        <div class="card-body text-center">
+          <div class="feature-icon">📝</div>
+          <h5 class="card-title mt-2">1. Enter parameters</h5>
+          <p class="card-text text-muted">
+            Provide Nitrogen, Phosphorus, Potassium, temperature, humidity,
+            soil pH and rainfall.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 feature-card shadow-sm">
+        <div class="card-body text-center">
+          <div class="feature-icon">🤖</div>
+          <h5 class="card-title mt-2">2. Model analyses</h5>
+          <p class="card-text text-muted">
+            A Random Forest classifier trained on 2,200 real samples across
+            22 crops evaluates your inputs.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 feature-card shadow-sm">
+        <div class="card-body text-center">
+          <div class="feature-icon">🌱</div>
+          <h5 class="card-title mt-2">3. Get a recommendation</h5>
+          <p class="card-text text-muted">
+            See the recommended crop together with the inputs you supplied and
+            the model's confidence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

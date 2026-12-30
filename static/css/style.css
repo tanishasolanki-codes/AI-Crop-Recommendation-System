@@ -1,0 +1,134 @@
+/* ==========================================================================
+   AI Crop Recommendation System - custom styles
+   Agricultural theme layered on top of Bootstrap 5.
+   ========================================================================== */
+
+:root {
+  --crop-green-dark: #1b5e20;
+  --crop-green: #2e8b57;
+  --crop-green-light: #4caf50;
+  --crop-cream: #f6faf4;
+}
+
+body {
+  background-color: var(--crop-cream);
+  color: #22321f;
+}
+
+/* ---- Navbar ---- */
+.app-navbar {
+  background: linear-gradient(90deg, var(--crop-green-dark), var(--crop-green));
+}
+.app-navbar .nav-link.active {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ---- Hero ---- */
+.hero {
+  background:
+    linear-gradient(135deg, rgba(27, 94, 32, 0.92), rgba(46, 139, 87, 0.88)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 5 L35 25 L30 20 L25 25 Z' fill='%23ffffff11'/%3E%3C/svg%3E");
+  background-size: cover, 60px 60px;
+}
+
+/* ---- Feature cards (home) ---- */
+.feature-card {
+  border: none;
+  border-radius: 14px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+}
+.feature-icon {
+  font-size: 2.5rem;
+}
+
+/* ---- Result page ---- */
+.result-card {
+  border: none;
+  border-radius: 18px;
+  border-top: 6px solid var(--crop-green);
+}
+.result-icon {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+.input-pill {
+  background: #fff;
+  border: 1px solid #e2e8e0;
+  border-radius: 12px;
+  padding: 0.5rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.input-pill-label {
+  font-size: 0.78rem;
+  color: #6b7a68;
+}
+.input-pill-value {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* ---- Buttons ---- */
+.btn-success {
+  --bs-btn-bg: var(--crop-green);
+  --bs-btn-border-color: var(--crop-green);
+  --bs-btn-hover-bg: var(--crop-green-dark);
+  --bs-btn-hover-border-color: var(--crop-green-dark);
+}
+
+/* ---- Loading overlay ---- */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 40, 20, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1080;
+}
+
+/* ---- Error pages ---- */
+.error-code {
+  font-size: 6rem;
+  font-weight: 800;
+  color: var(--crop-green);
+  line-height: 1;
+}
+
+/* ---- Footer ---- */
+.app-footer {
+  background: var(--crop-green-dark);
+  color: #e8f3e8;
+}
+.footer-credit {
+  font-size: 0.9rem;
+  color: #f1faf1;
+}
+.footer-credit strong {
+  color: #ffffff;
+}
+
+/* ---- Developer card (About page) ---- */
+.developer-card {
+  border: none;
+  border-left: 5px solid var(--crop-green);
+  border-radius: 12px;
+}
+.developer-avatar {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--crop-green-dark), var(--crop-green-light));
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

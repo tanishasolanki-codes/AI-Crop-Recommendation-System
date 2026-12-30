@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Result &middot; AI Crop Recommendation System{% endblock %}
+{% block nav_predict %}active{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <!-- Recommendation card -->
+      <div class="card shadow result-card text-center mb-4"
+           data-crop="{{ result.crop_title }}"
+           data-confidence="{{ result.confidence if result.confidence is not none else '' }}">
+        <div class="card-body py-5">
+          <div class="result-icon">{{ result.icon }}</div>
+          <p class="text-uppercase text-muted mb-1 mt-2" style="letter-spacing:.1em;">
+            Recommended crop
+          </p>
+          <h1 class="display-5 fw-bold text-success mb-2">{{ result.crop_title }}</h1>
+          <p class="lead text-muted mb-3">{{ result.description }}</p>
+
+          {% if result.confidence is not none %}
+          <span class="badge bg-success-subtle text-success-emphasis fs-6 px-3 py-2">
+            Model confidence: {{ result.confidence }}%
+          </span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Submitted inputs -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header fw-semibold">Inputs you provided</div>
+        <div class="card-body">
+          <div class="row g-2">
+            {% for key in feature_order %}
+              <div class="col-sm-6 col-lg-4">
+                <div class="input-pill">
+                  <span class="input-pill-label">{{ fields[key].label }}</span>
+                  <span class="input-pill-value">
+                    {{ inputs[key] }}{% if fields[key].unit %} {{ fields[key].unit }}{% endif %}
+                  </span>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="alert alert-info">
+        <strong>Note:</strong> This recommendation is a machine-learning prediction
+        based only on the parameters you supplied. It does not account for local
+        market, pest, irrigation or policy factors and does not guarantee
+        agricultural success. Treat it as decision support, not advice.
+      </div>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('predict') }}" class="btn btn-success btn-lg">
+          🔄 Make another prediction
+        </a>
+        <button type="button" class="btn btn-outline-secondary btn-lg" id="clear-history-btn">
+          Clear prediction history
+        </button>
+      </div>
+
+      <!-- Prediction history (browser localStorage) -->
+      <div class="mt-5" id="history-section" hidden>
+        <h2 class="h5 fw-bold">Recent predictions (this browser)</h2>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mt-2">
+            <thead>
+              <tr>
+                <th>When</th><th>Crop</th>
+                <th>N</th><th>P</th><th>K</th>
+                <th>Temp</th><th>Humidity</th><th>pH</th><th>Rain</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Machine-readable record of this prediction for the history feature. -->
+<script id="prediction-data" type="application/json">
+{
+  "crop": {{ result.crop_title | tojson }},
+  "confidence": {{ (result.confidence if result.confidence is not none else 0) | tojson }},
+  "inputs": {
+    {% for key in feature_order -%}
+    {{ key | tojson }}: {{ inputs[key] | tojson }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+  }
+}
+</script>
+{% endblock %}

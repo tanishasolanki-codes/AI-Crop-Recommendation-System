@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Predict &middot; AI Crop Recommendation System{% endblock %}
+{% block nav_predict %}active{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+
+      <h1 class="h3 fw-bold mb-1">Crop Recommendation</h1>
+      <p class="text-muted mb-4">
+        Fill in all seven values. Each field shows its unit and a valid range.
+      </p>
+
+      {% if not model_ready %}
+        <div class="alert alert-danger">
+          The model is not available yet. Please run
+          <code>python train_model.py</code> and reload this page.
+        </div>
+      {% else %}
+
+      {% if errors %}
+        <div class="alert alert-danger">
+          Please correct the highlighted field(s) below.
+        </div>
+      {% endif %}
+
+      <form id="predict-form" method="POST" action="{{ url_for('predict') }}" novalidate>
+        <div class="row g-3">
+          {% for key in feature_order %}
+            {% set f = fields[key] %}
+            <div class="col-md-6">
+              <label for="{{ key }}" class="form-label fw-semibold">
+                {{ f.label }}{% if f.unit %} <span class="text-muted">({{ f.unit }})</span>{% endif %}
+              </label>
+              <input
+                type="number"
+                step="{{ f.step }}"
+                min="{{ f.min }}"
+                max="{{ f.max }}"
+                class="form-control {% if errors.get(key) %}is-invalid{% endif %}"
+                id="{{ key }}"
+                name="{{ key }}"
+                value="{{ values.get(key, '') }}"
+                placeholder="e.g. {{ f.min }} – {{ f.max }}"
+                required>
+              <div class="form-text">Valid range: {{ f.min }} to {{ f.max }}{% if f.unit %} {{ f.unit }}{% endif %}.</div>
+              {% if errors.get(key) %}
+                <div class="invalid-feedback d-block">{{ errors[key] }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button type="submit" class="btn btn-success btn-lg px-4" id="submit-btn">
+            🔍 Recommend Crop
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-lg" id="sample-btn">
+            Fill sample values
+          </button>
+          <button type="reset" class="btn btn-outline-secondary btn-lg">Clear</button>
+        </div>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Loading overlay (shown while the prediction request is in flight) -->
+<div id="loading-overlay" class="loading-overlay d-none">
+  <div class="text-center text-white">
+    <div class="spinner-border text-light mb-3" style="width:3rem;height:3rem;" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="fw-semibold mb-0">Analysing your inputs…</p>
+  </div>
+</div>
+{% endblock %}
