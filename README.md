@@ -240,6 +240,10 @@ AI-Crop-Recommendation-System/
 ---
 
 ## Screenshots
+<img width="1886" height="910" alt="image" src="https://github.com/user-attachments/assets/c2aca52c-07af-46c4-90ba-95740f6c64c7" />
+<img width="1905" height="912" alt="image" src="https://github.com/user-attachments/assets/f1479273-b902-4504-b8f7-d2d555922b6f" />
+<img width="1074" height="915" alt="image" src="https://github.com/user-attachments/assets/15cfb0f5-de39-4d35-abb4-6c0e33b7a286" />
+<img width="1051" height="916" alt="image" src="https://github.com/user-attachments/assets/37d04ba7-797b-47f3-b0b3-ab1d34f6c980" />
 
 > The images below are not yet committed. Capture them from the running app and
 > save them to a `docs/screenshots/` folder in the repository root (create the
